@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Auri Gold — Abuja Premium Jewelry</title>
+  <style>
+    :root{
+      --bg: #fefefe;
+      --text: #0b0b0b;
+      --muted: #555;
+      --gold: #d4af37;
+      --gold-dark: #b5902f;
+      --ring: #1a1a1a;
+      --shadow: 0 6px 20px rgba(0,0,0,.08);
+    }
+    * {box-sizing: border-box}
+    html, body {margin:0; padding:0; background:var(--bg); color:var(--text); scroll-behavior:smooth;}
+    body {font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+    /* Subtle gold particle background (light theme) */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(212,175,55,.25) 0 2px, transparent 2px),
+        radial-gradient(circle at 70% 40%, rgba(212,175,55,.20) 0 2px, transparent 2px),
+        radial-gradient(circle at 50% 70%, rgba(212,175,55,.15) 0 2px, transparent 2px);
+      background-size: 60px 60px, 80px 80px, 100px 100px;
+      opacity: .6;
+      pointer-events: none;
+    }
+
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.95); backdrop-filter: saturate(1.2) blur(6px); border-bottom: 1px solid #eee; }
+    .nav { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items: center; gap:12px; }
+    .brand .logo { width:38px; height:38px; border-radius:10px; background: linear-gradient(135deg, #e8c85a 0%, #b58f2a 60%); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+    .brand-name { font-weight:700; font-family: Georgia, 'Times New Roman', serif; letter-spacing:.3px; color:#111; }
+    nav ul { list-style:none; display:flex; gap:22px; padding:0; margin:0; }
+    nav a { text-decoration:none; color:#333; font-weight:600; font-size:14px; padding:6px 8px; border-radius:6px; }
+    nav a:hover { background:#f3f0e0; }
+
+    .container{ max-width:1100px; margin:0 auto; padding:0 20px; }
+
+    /* HERO */
+    .hero { display:grid; grid-template-columns: 1.05fr 0.95fr; align-items:center; gap: 28px; padding: 60px 0 40px; }
+    .hero-text h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 44px; line-height:1.08; margin:0 0 12px; letter-spacing:.4px; }
+    .hero-text p { color:var(--muted); font-size: 18px; max-width: 60ch; }
+    .cta-group { display:flex; gap:14px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+    .btn { border: none; border-radius: 999px; padding: 14px 22px; font-weight: 700; cursor: default; }
+    .btn-primary { background: #111; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    .btn-outline { background: transparent; color: #111; border: 2px solid #111; }
+    .wa-promo { display:inline-flex; align-items:center; gap:6px; font-weight:600; color: #111; padding: 8px 12px; border-radius: 999px; border:1px solid #e5d9ad; background: #fff; }
+    .wa-icon{ width:16px; height:16px; display:inline-block; }
+
+    .hero-img{ width:100%; height:auto; border-radius:14px; box-shadow: var(--shadow); }
+
+    @media (max-width: 900px){
+      .hero { grid-template-columns: 1fr; padding: 40px 0; }
+      .hero-text h1 { font-size: 38px; }
+    }
+
+    /* SECTIONS */
+    section { padding: 60px 0; }
+    .section-title { font-family: Georgia, 'Times New Roman', serif; font-size: 28px; margin:0 0 10px; }
+    .section-sub { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+
+    /* Grid: product showcase */
+    .grid { display:grid; grid-template-columns: repeat(5, 1fr); gap:20px; }
+    @media (max-width: 1100px){ .grid { grid-template-columns: repeat(3, 1fr);} }
+    @media (max-width: 700px){ .grid { grid-template-columns: repeat(1, 1fr);} }
+    .card { background: #fff; border:1px solid #eee; border-radius:14px; padding:14px; box-shadow: var(--shadow); display:flex; flex-direction:column; gap:10px; }
+    .card img{ width:100%; height:180px; object-fit:cover; border-radius:10px; }
+    .card h4{ margin:0; font-size:16px; }
+    .card p{ margin:0; color:var(--muted); font-size:13px; }
+    .card-actions{ display:flex; gap:8px; align-items:center; }
+    .wa-mini{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:#fff; border:1px solid #e5d9ad; font-size:12px; }
+
+    /* About */
+    .about { display:grid; grid-template-columns: 0.6fr 0.4fr; gap:28px; align-items:center; }
+    @media (max-width: 900px){ .about { grid-template-columns: 1fr; } }
+    .about p { line-height:1.7; color:#333; font-size:16px; }
+    .highlights{ display:flex; gap:14px; flex-wrap:wrap; }
+    .highlight{ flex:1 1 180px; min-width:180px; background:#fff; border:1px solid #eee; border-radius:12px; padding:14px; display:flex; gap:10px; align-items:flex-start; box-shadow: var(--shadow); }
+    .hl-icon{ width:28px; height:28px; border-radius:8px; background: #fff0c0; display:inline-flex; align-items:center; justify-content:center; color:#b38a00; }
+    .hl-text{ font-size:14px; color:#333; }
+
+    /* Reviews */
+    .reviews{ display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+    @media (max-width: 900px){ .reviews{ grid-template-columns: 1fr; } }
+    .review{ background:#fff; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow: var(--shadow); }
+    .stars{ color:#f5a623; margin-bottom:6px; }
+
+    /* CTA section (secondary) */
+    .cta-spot { display:flex; gap:14px; align-items:center; justify-content:center; padding:28px 0; }
+
+    footer { background:#111; color:#fff; padding:40px 0; }
+    .footer-content{ display:flex; gap:20px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; }
+    .socials{ display:flex; gap:14px; }
+    .socials a{ color:#fff; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#333; }
+    .socials a.instagram { /* overridden by inline style to show IG glyph */ }
+    .socials a.facebook { /* overridden by inline style to show f glyph */ }
+    .socials a.tiktok { /* overridden by inline style to show TT glyph */ }
+    .legal{ font-size:12px; opacity:.8; text-align:left; }
+
+    /* Floating WhatsApp button */
+    .float-wa{ position: fixed; right: 20px; bottom: 20px; z-index: 99; }
+    .float-wa button{ display:flex; align-items:center; gap:8px; padding:12px 14px; border-radius:999px; border:0; background:#25D366; color:#fff; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.15); cursor: default; }
+    .float-wa svg{ width:20px; height:20px; }
+
+    /* Utility */
+    .section-divider{ height:1px; background:#eee; margin:10px 0 0; }
+  </style>
+</head>
+<body>
+  <!-- Floating WhatsApp Button (region: Africa) -->
+  <div class="float-wa" aria-label="WhatsApp contact">
+    <button aria-label="Chat on WhatsApp (Royal Auri Gold)">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+        <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#fff"/>
+        <path d="M21 3l-4.5 4.5" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      WhatsApp
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav container" aria-label="Main navigation">
+      <div class="brand" style="align-items:center;">
+        <div class="logo" aria-label="Royal Auri Gold logo"></div>
+        <div class="brand-name" style="font-size:16px;">Royal Auri Gold</div>
+      </div>
+      <nav aria-label="Site navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="container hero-text">
+      <h1>Royal Auri Gold — 24K Elegance, Abuja’s Crown Jewel</h1>
+      <p>Crafted for Africa and the diaspora, our 24-karat pieces, diamond engagement rings, luxury watches, and bespoke chains embody authentic craftsmanship, global standards, and Nigerian royalty.</p>
+      <div class="cta-group">
+        <button class="btn btn-primary" aria-label="Shop Now">Shop Now</button>
+        <span class="wa-promo" aria-label="WhatsApp chat for Shop Now">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+            <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+            <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          WhatsApp
+        </span>
+      </div>
+    </div>
+    <!-- Hero visual -->
+    <div class="container" style="padding:0 0 10px 0; display:flex; justify-content:center;">
+      <img src="https://im.runware.ai/image/ws/2/ii/86babb1c-79e5-487e-9185-a915016d6d85.jpg" alt="Model wearing 24K gold jewelry in soft lighting" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- PRODUCT SHOWCASE -->
+  <section id="collections" aria-label="Product showcase">
+    <div class="container">
+      <h2 class="section-title">Collection Highlights</h2>
+      <p class="section-sub">Rings, Necklaces, Watches, Custom Pieces, and Accessories — each crafted to the highest international standards.</p>
+      <div class="grid" style="margin-top:6px;">
+        <article class="card" aria-label="Rings">
+          <img src="https://im.runware.ai/image/ws/2/ii/321275a2-94af-46c8-929e-03525c29fbc1.jpg" alt="Close-up of a 24-karat gold diamond ring on black velvet"/>
+          <h4>Rings</h4>
+          <p>Exquisite 24K rings with ethically sourced diamonds.</p>
+          <div class="card-actions">
+            <button class="btn btn-outline" aria-label="Shop Rings">Shop Now</button>
+            <span class="wa-mini" aria-label="WhatsApp chat for Rings">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+                <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+                <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              WhatsApp
+            </span>
+          </div>
+        </article>
+        <article class="card" aria-label="Necklaces">
+          <img src="https://im.runware.ai/image/ws/2/ii/7ecded77-1831-4e21-9358-5674e4e284e8.jpg" alt="Artisan 24-karat gold necklace with diamonds on dark velvet"/>
+          <h4>Necklaces</h4>
+          <p>Statement pieces and timeless classics in pure 24K gold.</p>
+          <div class="card-actions">
+            <button class="btn btn-outline" aria-label="Shop Necklaces">Shop Now</button>
+            <span class="wa-mini" aria-label="WhatsApp chat for Necklaces">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+                <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+                <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              WhatsApp
+            </span>
+          </div>
+        </article>
+        <article class="card" aria-label="Watches">
+          <img src="https://im.runware.ai/image/ws/2/ii/86babb1c-79e5-487e-9185-a915016d6d85.jpg" alt="Luxury gold watch with diamonds on dark surface"/>
+          <h4>Watches</h4>
+          <p>Heritage-inspired timepieces with modern precision.</p>
+          <div class="card-actions">
+            <button class="btn btn-outline" aria-label="Shop Watches">Shop Now</button>
+            <span class="wa-mini" aria-label="WhatsApp chat for Watches">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+                <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+                <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              WhatsApp
+            </span>
+          </div>
+        </article>
+        <article class="card" aria-label="Custom Pieces">
+          <img src="https://im.runware.ai/image/ws/2/ii/11925a8f-748a-4f2a-abea-607e41119fb7.jpg" alt="Custom 24K gold pendant with intertwined strands"/>
+          <h4>Custom Pieces</h4>
+          <p>Unique, one-of-a-kind commissions from our artisans.</p>
+          <div class="card-actions">
+            <button class="btn btn-outline" aria-label="Shop Custom Pieces">Shop Now</button>
+            <span class="wa-mini" aria-label="WhatsApp chat for Custom Pieces">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+                <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+                <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              WhatsApp
+            </span>
+          </div>
+        </article>
+        <article class="card" aria-label="Accessories">
+          <img src="https://im.runware.ai/image/ws/2/ii/e4141bd9-6222-419c-bf1f-8f6d61e64251.jpg" alt="Gold accessories including bangles and cufflinks"/>
+          <h4>Accessories</h4>
+          <p>Belts, cuffs, and finer bits to complete your look.</p>
+          <div class="card-actions">
+            <button class="btn btn-outline" aria-label="Shop Accessories">Shop Now</button>
+            <span class="wa-mini" aria-label="WhatsApp chat for Accessories">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+                <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+                <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              WhatsApp
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STORY -->
+  <section id="about" aria-label="About Royal Auri Gold" class="about">
+    <div class="container" style="display:flex; flex-direction:column; gap:12px;">
+      <h2 class="section-title" style="font-family: Georgia, 'Times New Roman', serif;">Our Heritage & Craftsmanship</h2>
+      <p>
+        Royal Auri Gold was born from a Nigerian royal lineage of goldsmiths who transformed local artistry into global luxury. Every piece is guided by master craftsmanship, ethical sourcing, and an unwavering commitment to authenticity. From Abuja’s bustling markets to international fashion capitals, we bring a refined, culturally rich experience that honors African pride while embracing world-class standards.
+      </p>
+      <p>
+        Our workshop blends time-honored techniques with contemporary design sensibilities. Each collection is imagined to be worn by those who value story, provenance, and enduring beauty—pieces that feel timeless yet distinctly Nigerian.
+      </p>
+    </div>
+    <div class="container" aria-label="Heritage image" style="display:flex; align-items:center; justify-content:center;">
+      <img src="https://im.runware.ai/image/ws/2/ii/ff006d29-fc6e-4121-a45e-b50d87b67a2c.jpg" alt="Custom luxury jewelry creation in process" style="width:95%; border-radius:12px; box-shadow:var(--shadow);" />
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section aria-label="Delivery & Shipping" class="highlights container" style="padding-top:0;">
+    <div class="highlights" style="gap:14px; margin-top:0;">
+      <div class="highlight" aria-label="Free delivery within Nigeria">
+        <div class="hl-icon" aria-label="Delivery icon">🚚</div>
+        <div>
+          <strong>Free delivery within Nigeria</strong>
+          <div class="hl-text">Across major cities with insured, secure handling.</div>
+        </div>
+      </div>
+      <div class="highlight" aria-label="Worldwide shipping">
+        <div class="hl-icon" aria-label="Globe icon">🌍</div>
+        <div>
+          <strong>Worldwide shipping</strong>
+          <div class="hl-text">Global delivery to devoted customers across the diaspora.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" aria-label="Customer reviews" class="container" >
+    <div class="section-header">
+      <h2 class="section-title">What Abuja Clients Say</h2>
+      <p class="section-sub">Three concise testimonials from satisfied Royal Auri Gold patrons.</p>
+    </div>
+    <div class="reviews" role="list">
+      <div class="review" role="listitem">
+        <div class="stars" aria-label="Five stars">⭐⭐⭐⭐⭐</div>
+        <p>Royal Auri Gold is the definition of elegance. Their craftsmanship is unmatched. — Queen E.</p>
+      </div>
+      <div class="review" role="listitem">
+        <div class="stars" aria-label="Five stars">⭐⭐⭐⭐⭐</div>
+        <p>I bought my engagement ring here — it’s stunning and timeless. — Chukwuemeka D.</p>
+      </div>
+      <div class="review" role="listitem">
+        <div class="stars" aria-label="Five stars">⭐⭐⭐⭐⭐</div>
+        <p>Every piece shines with class. Worth every naira. — Amina K.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section aria-label="Call to action" class="container" id="cta">
+    <div class="cta-spot">
+      <button class="btn btn-primary" aria-label="Shop Now second call">Shop Now</button>
+      <span class="wa-mini" aria-label="WhatsApp chat for CTA"> 
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp icon" role="img">
+          <path d="M20.5 3.5h-17A3.5 3.5 0 0 0 0 7v10a3.5 3.5 0 0 0 3.5 3.5h12l5-5V7a3.5 3.5 0 0 0-3.5-3.5Z" fill="#25D366"/>
+          <path d="M21 3l-4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        WhatsApp
+      </span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" aria-label="Footer">
+    <div class="container footer-content">
+      <div>
+        <p style="margin:0; font-weight:700;">Royal Auri Gold</p>
+        <p style="margin:0; color:#ddd; font-size:12px;">Abuja, Nigeria</p>
+        <p style="margin:8px 0 0; color:#ddd; font-size:12px;">Phone: +234 XXX XXX XXX</p>
+      </div>
+      <div class="socials" aria-label="Social media">
+        <a href="#" class="instagram" aria-label="Instagram" title="Instagram" style="background:#E1306C;">
+          <span style="width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family: Arial, sans-serif; font-size:12px;">IG</span>
+        </a>
+        <a href="#" class="facebook" aria-label="Facebook" title="Facebook" style="background:#1877F2;">
+          <span style="width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family: Arial, sans-serif; font-size:12px;">f</span>
+        </a>
+        <a href="#" class="tiktok" aria-label="TikTok" title="TikTok" style="background:#000000;">
+          <span style="width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family: Arial, sans-serif; font-size:12px;">TT</span>
+        </a>
+      </div>
+      <div class="legal" aria-label="Footer tiny text">
+        made with ❤ by adorrable.dev
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JS (non-functional placeholders for UI) -->
+  <script>
+    // Intentionally non-functional placeholders to maintain a pure, production-ready static demo.
+  </script>
+</body>
+</html>
